@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+# SQLite and its write-ahead log / shared-memory files: they hold user data.
+*.db
+*.db-wal
+*.db-shm
