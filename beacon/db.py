@@ -4,13 +4,15 @@ Beacon database — plain SQLite (built in, no dependency, no server, free).
 One file at beacon/data/beacon.db holds users and their sites. Swap this
 module for Postgres later if you outgrow it; the function names stay the same.
 """
+import os
 import sqlite3
 import pathlib
 import threading
 import datetime
 import time
 
-DB_PATH = pathlib.Path(__file__).parent / "data" / "beacon.db"
+# DB_PATH points a hosted install at its persistent disk.
+DB_PATH = pathlib.Path(os.getenv("DB_PATH") or pathlib.Path(__file__).parent / "data" / "beacon.db")
 _local = threading.local()
 
 
